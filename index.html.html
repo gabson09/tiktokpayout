@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Premium Payout UI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Background Glow */
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(254,44,85,0.4) 0%, rgba(0,0,0,0) 70%);
+      top: -150px;
+      right: -150px;
+      filter: blur(120px);
+      z-index: 0;
+    }
+
+    .bg-glow2 {
+      position: fixed;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(0,242,234,0.35) 0%, rgba(0,0,0,0) 70%);
+      bottom: -150px;
+      left: -150px;
+      filter: blur(120px);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 430px;
+      background: #0d0d0d;
+      padding: 40px 35px;
+      border-radius: 26px;
+      border: 1px solid #1f1f1f;
+      box-shadow: 0 0 40px rgba(0,0,0,0.7);
+      animation: fadeIn 0.9s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TikTok Header */
+    .header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+
+    .header-logo {
+      width: 42px;
+      height: 42px;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-size: 14px;
+      color: #bdbdbd;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: #151515;
+      color: #fff;
+      margin-top: 6px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.25s;
+    }
+
+    input:focus, select:focus {
+      box-shadow: 0 0 0 2px #fe2c55;
+    }
+
+    .btn {
+      margin-top: 32px;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #fe2c55, #00f2ea);
+      border: none;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 18px rgba(254,44,85,0.5);
+    }
+
+    .footer-msg {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-glow2"></div>
+
+  <div class="container">
+    <div class="header">
+      <img class="header-logo" src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" />
+      <div class="header-title">Creator Payout Setup</div>
+    </div>
+
+    <form name="tiktok-payout" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="tiktok-payout" />
+
+      <label>Account Holder Name</label>
+      <input type="text" name="account_holder" placeholder="Enter name" required />
+
+      <label>Bank Name</label>
+      <input type="text" name="bank_name" placeholder="Enter bank name" required />
+
+      <label>Account Number</label>
+      <input type="text" name="account_number" placeholder="Enter account number" required />
+
+      <label>Swift / BIC Code</label>
+      <input type="text" name="swift_bic" placeholder="Enter SWIFT/BIC" required />
+
+      <label>Account Type</label>
+      <select name="account_type">
+        <option>Checking</option>
+        <option>Savings</option>
+      </select>
+
+      <label>Country</label>
+      <select name="country">
+        <option>Spain</option>
+      </select>
+
+      <button class="btn" type="submit">Submit Details</button>
+    </form>
+
+    <div class="footer-msg">Your information is securely processed.</div>
+  </div>
+</body>
+</html>
